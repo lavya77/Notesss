@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ note.title }}{% endblock %}
+
+{% block content %}
+<div class="bg-white p-8 rounded-xl shadow-lg max-w-4xl mx-auto">
+    <div class="flex justify-between items-start mb-4">
+        <div>
+            <h1 class="text-4xl font-bold text-gray-900">{{ note.title }}</h1>
+            <p class="text-sm text-gray-500 mt-2">Last updated: {{ note.updated_at|date:"F j, Y, P" }}</p>
+        </div>
+        <div class="flex space-x-2 flex-shrink-0">
+            <a href="{% url 'note_update' note.pk %}" class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-2 px-4 rounded-lg shadow transition duration-300">Edit</a>
+            <a href="{% url 'note_delete' note.pk %}" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-4 rounded-lg shadow transition duration-300">Delete</a>
+        </div>
+    </div>
+    <hr class="my-6">
+    <div class="prose prose-lg max-w-none text-gray-700">
+        {{ note.content|linebreaks }}
+    </div>
+    <div class="mt-8">
+        <a href="{% url 'notes_list' %}" class="text-indigo-600 hover:text-indigo-800 font-semibold">&larr; Back to all notes</a>
+    </div>
+</div>
+{% endblock %}
